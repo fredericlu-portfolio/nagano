@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagano — Sushi &amp; Sashimi</title>
+<meta name="description" content="Nagano — restaurant japonais. Sushi, sashimi, chirashi et brochettes grillées.">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- reusable hand-drawn ring, referenced everywhere a photo needs its "sun" halo -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <path id="ink-ring" d="M100,4
+      C130,4 160,10 176,32
+      C194,56 196,86 192,114
+      C188,144 172,172 144,186
+      C116,200 82,198 56,182
+      C28,166 8,138 6,104
+      C4,72 16,40 42,20
+      C60,6 80,4 100,4 Z" />
+  </defs>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <img src="images/logo.png" alt="Nagano" class="brand-mark">
+      <span class="brand-word">Nagano</span>
+    </a>
+    <nav class="nav" id="primary-nav">
+      <a href="#histoire">Notre histoire</a>
+      <a href="#carte">La carte</a>
+      <a href="#nous-trouver">Nous trouver</a>
+      <a href="tel:+33143609352" class="nav-cta">01 43 60 93 52</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-sun" aria-hidden="true"></div>
+    <img src="images/logo.png" alt="" class="hero-watermark" aria-hidden="true">
+    <div class="wrap hero-inner">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Cuisine japonaise à la flamme</p>
+        <h1 class="hero-title">Nagano</h1>
+        <p class="hero-tagline">Un bol, une flamme, un instant.</p>
+        <p class="hero-text">Sushi taillés à la minute, sashimi d'une fraîcheur imbattable et brochettes
+          grillées sur la flamme — au cœur d'un quartier qui n'attend que d'avoir faim.</p>
+        <div class="hero-actions">
+          <a href="#carte" class="btn btn-solid">Découvrir la carte</a>
+          <a href="tel:+33143609352" class="btn btn-outline">01 43 60 93 52</a>
+        </div>
+      </div>
+      <div class="hero-photo reveal">
+        <div class="sun-frame sun-frame--lg">
+          <img src="images/hero-bateau.jpg" alt="Bateau de sushi, sashimi et maki assortis">
+          <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>SUSHI — SASHIMI — CHIRASHI — MAKI — BROCHETTES — SUSHI — SASHIMI — CHIRASHI — MAKI — BROCHETTES — </span>
+      <span>SUSHI — SASHIMI — CHIRASHI — MAKI — BROCHETTES — SUSHI — SASHIMI — CHIRASHI — MAKI — BROCHETTES — </span>
+    </div>
+  </div>
+
+  <!-- HISTOIRE -->
+  <section class="histoire" id="histoire">
+    <div class="wrap histoire-inner">
+      <div class="histoire-photo reveal">
+        <div class="sun-frame sun-frame--wide">
+          <img src="images/ambiance-salle.jpg" alt="Salle du restaurant Nagano, tons cuivrés et bois brut">
+        </div>
+      </div>
+      <div class="histoire-copy reveal">
+        <p class="eyebrow">Notre histoire</p>
+        <h2 class="section-title">De Nagano à votre table</h2>
+        <p>Nagano est né d'une idée simple : les meilleurs sushi se dégustent sans cérémonie, entre amis,
+          à n'importe quelle heure. Ici, le riz est vinaigré à la minute, le poisson tranché à la commande,
+          et chaque assiette porte la marque d'un même geste — direct, généreux, sans détour.</p>
+        <p>Pas de cérémonie inutile : des produits justes, un feu vif pour les brochettes, et cette générosité
+          de quartier qu'on retrouve dans les meilleures adresses au Japon.</p>
+        <ul class="facts">
+          <li><span>7j/7</span>Service continu midi et soir</li>
+          <li><span>À la minute</span>Riz vinaigré et poissons taillés sur commande</li>
+          <li><span>Sur la flamme</span>Brochettes grillées à la commande</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="carte" id="carte">
+    <nav class="menu-subnav" aria-label="Sections de la carte">
+      <div class="wrap menu-subnav-inner">
+        <a href="#cat-entrees">Entrées</a>
+        <a href="#cat-chirashi">Chirashi</a>
+        <a href="#cat-sushi-sashimi">Menus</a>
+        <a href="#cat-enfant">Enfant</a>
+        <a href="#cat-bateaux">Bateaux</a>
+        <a href="#cat-sashimi">Sashimi</a>
+        <a href="#cat-maki">Maki</a>
+        <a href="#cat-california">California</a>
+        <a href="#cat-temaki">Temaki</a>
+        <a href="#cat-sushi">Sushi</a>
+        <a href="#cat-yakitori">Yakitori</a>
+        <a href="#cat-boissons">Boissons</a>
+      </div>
+    </nav>
+    <div class="wrap">
+      <div class="carte-heading reveal">
+        <p class="eyebrow">La carte</p>
+        <h2 class="section-title">Notre carte</h2>
+        <p class="carte-intro">L'à la carte se commande à la pièce ; les menus (formules) incluent tous
+          une soupe et une salade de crudités. Les photos sont provisoires — nos propres visuels
+          remplaceront bientôt ces images.</p>
+      </div>
+
+      <!-- Entrées -->
+      <div class="category reveal" id="cat-entrees">
+        <h3 class="category-title"><span>Entrées &amp; Accompagnements</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/101.jpg" alt="Soupe miso">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">101</span><h4>Soupe Miso</h4><span class="price">2,80&nbsp;€</span></div>
+              <p>Soupe japonaise.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/102.jpg" alt="Salade de choux">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">102</span><h4>Salade de Choux</h4><span class="price">2,80&nbsp;€</span></div>
+              <p>Choux blanc assaisonné.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/103.jpg" alt="Sunomono, salade japonaise au saumon">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">103</span><h4>Sunomono</h4><span class="price">6,50&nbsp;€</span></div>
+              <p>Salade japonaise au saumon, sésames.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/114.jpg" alt="Salade ebi aux crevettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">114</span><h4>Salade Ebi</h4><span class="price">6,50&nbsp;€</span></div>
+              <p>Salade japonaise aux crevettes, sésames.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/104.jpg" alt="Nems au poulet, crevettes ou légumes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">104</span><h4>Nems</h4><span class="price">5,20&nbsp;€</span></div>
+              <p>Au poulet, crevettes ou légumes, 4 pièces.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/105.jpg" alt="Gohan, riz nature">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">105</span><h4>Gohan</h4><span class="price">2,50&nbsp;€</span></div>
+              <p>Riz nature.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/106.jpg" alt="Shari gohan, riz vinaigré">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">106</span><h4>Shari Gohan</h4><span class="price">2,50&nbsp;€</span></div>
+              <p>Riz vinaigré, sésames.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/107.jpg" alt="Salade d'algue">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">107</span><h4>Salade d'Algue</h4><span class="price">4,50&nbsp;€</span></div>
+              <p>Sésames.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/108.jpg" alt="Gyoza, raviolis grillés">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">108</span><h4>Gyoza</h4><span class="price">6,50&nbsp;€</span></div>
+              <p>6 raviolis grillés.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/109.jpg" alt="Nouilles sautées aux légumes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">109</span><h4>Nouilles Sautées aux Légumes</h4><span class="price">5,90&nbsp;€</span></div>
+              <p>Omelette, sauce soja.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/112.jpg" alt="Tempura de crevettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">112</span><h4>Tempura</h4><span class="price">6,70&nbsp;€</span></div>
+              <p>4 tempura crevettes.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/113.jpg" alt="Edamame, fèves de soja">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">113</span><h4>Edamame</h4><span class="price">4,50&nbsp;€</span></div>
+              <p>Fèves de soja.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Menus Chirashi -->
+      <div class="category reveal" id="cat-chirashi">
+        <h3 class="category-title"><span>Menus Chirashi</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f11.jpg" alt="Bol chirashi assortiment de sashimi">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F11</span><h4>Chirashi Sashimi</h4><span class="price">13,90&nbsp;€</span></div>
+              <p>Assortiment de sashimi sur un bol de riz vinaigré, sésame.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f21.jpg" alt="Bol chirashi tranches de saumon">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F21</span><h4>Chirashi Saumon</h4><span class="price">13,90&nbsp;€</span></div>
+              <p>Tranches de saumon sur un bol de riz vinaigré, sésame.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f22.jpg" alt="Bol chirashi tartare de saumon avocat">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F22</span><h4>Chirashi Tartare</h4><span class="price">14,90&nbsp;€</span></div>
+              <p>Tartare de saumon-avocat ou tartare de thon cuit-avocat sur un bol de riz vinaigré, sésame.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f22a.jpg" alt="Bol chirashi tranches de thon et avocat">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F22A</span><h4>Chirashi Thon-Avocat</h4><span class="price">16,00&nbsp;€</span></div>
+              <p>Tranches de thon et avocat sur un bol de riz vinaigré, sésame.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f12.jpg" alt="Bol chirashi anguilles grillées">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F12</span><h4>Chirashi Anguille</h4><span class="price">17,50&nbsp;€</span></div>
+              <p>Anguilles grillées sur un bol de riz vinaigré, sésame.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Menus Sushi & Sashimi -->
+      <div class="category reveal" id="cat-sushi-sashimi">
+        <h3 class="category-title"><span>Menus Sushi &amp; Sashimi</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/m2.jpg" alt="Brochettes poulet et bœuf au fromage">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">M2</span><h4>Brochettes Poulet &amp; Bœuf Fromage</h4><span class="price">10,90&nbsp;€</span></div>
+              <p>Riz, 4 brochettes (2 poulet, 2 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f1.jpg" alt="Cinq brochettes assorties">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F1</span><h4>5 Brochettes Assorties</h4><span class="price">11,90&nbsp;€</span></div>
+              <p>Riz, 5 brochettes (1 poulet, 1 aile de poulet, 1 boulette de poulet, 1 bœuf, 1 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f7a.jpg" alt="Formule sushi sashimi et brochettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F7A</span><h4>Sushi, Sashimi &amp; Brochettes</h4><span class="price">12,90&nbsp;€</span></div>
+              <p>Riz, 3 sushi saumon, 3 sashimi saumon, 2 brochettes (1 poulet, 1 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f7b.jpg" alt="Formule sushi sashimi et maki saumon">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F7B</span><h4>Sushi, Sashimi &amp; Maki Saumon</h4><span class="price">12,90&nbsp;€</span></div>
+              <p>Riz, 3 sushi saumon, 3 sashimi saumon, 6 maki saumon.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f7c.jpg" alt="Formule california maki et maki saumon">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F7C</span><h4>California &amp; Maki Saumon</h4><span class="price">12,90&nbsp;€</span></div>
+              <p>Riz, 6 california maki, 6 maki saumon.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f8a.jpg" alt="18 maki assortis">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F8A</span><h4>18 Maki Assortis</h4><span class="price">13,20&nbsp;€</span></div>
+              <p>18 maki : 6 saumon, 6 thon, 6 avocat.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/m4.jpg" alt="Brochettes et california saumon">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">M4</span><h4>Brochettes &amp; California Saumon</h4><span class="price">13,50&nbsp;€</span></div>
+              <p>Riz, 4 brochettes (2 boulettes de poulet, 2 bœuf au fromage), 6 california saumon-avocat.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f8.jpg" alt="18 maki soja">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F8</span><h4>18 Maki Soja</h4><span class="price">13,90&nbsp;€</span></div>
+              <p>18 maki soja : 6 saumon, 6 thon, 6 avocat.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f9.jpg" alt="18 california maki">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F9</span><h4>18 California Maki</h4><span class="price">13,90&nbsp;€</span></div>
+              <p>18 california maki : 6 saumon, 6 thon, 6 surimi.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f13.jpg" alt="8 sushi saumon">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F13</span><h4>8 Sushi Saumon</h4><span class="price">13,90&nbsp;€</span></div>
+              <p>8 sushi saumon.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f2.jpg" alt="Sept brochettes généreuses">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F2</span><h4>7 Brochettes Généreuses</h4><span class="price">13,90&nbsp;€</span></div>
+              <p>Riz, 7 brochettes (2 poulet, 1 aile de poulet, 2 boulettes de poulet, 1 bœuf, 1 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f20.jpg" alt="Poulet pané">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F20</span><h4>Poulet Pané</h4><span class="price">13,90&nbsp;€</span></div>
+              <p>Riz, poulet pané.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f13a.jpg" alt="8 sushi saumon et thon">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F13A</span><h4>8 Sushi Saumon &amp; Thon</h4><span class="price">14,30&nbsp;€</span></div>
+              <p>8 sushi : 4 saumon, 4 thon.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f18.jpg" alt="Raviolis japonais et sushi">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F18</span><h4>Raviolis &amp; Sushi</h4><span class="price">14,30&nbsp;€</span></div>
+              <p>Riz, 6 raviolis japonais + 3 sushi (ou 6 california maki).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/m6.jpg" alt="Raviolis poulet et brochettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">M6</span><h4>Raviolis Poulet &amp; Brochettes</h4><span class="price">14,30&nbsp;€</span></div>
+              <p>Riz, 6 raviolis poulet, 4 brochettes (2 boulettes de poulet, 2 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/m8.jpg" alt="California royal saumon avocat et brochettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">M8</span><h4>California Royal &amp; Brochettes</h4><span class="price">14,50&nbsp;€</span></div>
+              <p>Riz, 6 california royal saumon-avocat, 4 brochettes (2 boulettes de poulet, 2 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f3.jpg" alt="Brochettes et nems">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F3</span><h4>Brochettes &amp; Nems</h4><span class="price">14,50&nbsp;€</span></div>
+              <p>Riz, 5 brochettes (1 poulet, 1 aile de poulet, 1 boulette de poulet, 1 bœuf, 1 bœuf au fromage) + 4 nems au poulet.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f6.jpg" alt="Sushi et brochettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F6</span><h4>Sushi &amp; Brochettes</h4><span class="price">14,50&nbsp;€</span></div>
+              <p>Riz, 4 sushi assortis, 4 brochettes (1 poulet, 1 boulette de poulet, 1 bœuf, 1 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f14.jpg" alt="California maki et sushi assortis">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F14</span><h4>California &amp; Sushi</h4><span class="price">14,90&nbsp;€</span></div>
+              <p>6 california maki + 6 sushi assortis (ou 6 sushi saumon, ou 3 saumon + 3 thon).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/m5.jpg" alt="Sashimi sushi et brochettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">M5</span><h4>Sashimi, Sushi &amp; Brochettes</h4><span class="price">15,30&nbsp;€</span></div>
+              <p>Riz, 4 sashimi saumon, 2 sushi saumon, 4 brochettes (1 poulet, 1 boulette de poulet, 1 bœuf, 1 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f10.jpg" alt="Sashimi saumon et california maki">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F10</span><h4>Sashimi Saumon &amp; California</h4><span class="price">15,90&nbsp;€</span></div>
+              <p>Riz, 12 sashimi saumon, 6 california maki.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f19.jpg" alt="Crevettes tempura">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F19</span><h4>Crevettes Tempura</h4><span class="price">15,90&nbsp;€</span></div>
+              <p>Riz, 8 pièces de crevettes tempura.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f15.jpg" alt="California maki et sushi assortis généreux">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F15</span><h4>California &amp; Sushi Généreux</h4><span class="price">16,30&nbsp;€</span></div>
+              <p>6 california maki + 8 sushi assortis (ou 8 sushi saumon, ou 4 saumon + 4 thon).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f16a.jpg" alt="16 sashimi assortis">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F16A</span><h4>16 Sashimi Assortis</h4><span class="price">16,50&nbsp;€</span></div>
+              <p>Riz, 16 sashimi assortis.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f5.jpg" alt="Sashimi et brochettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F5</span><h4>Sashimi &amp; Brochettes</h4><span class="price">16,50&nbsp;€</span></div>
+              <p>Riz, 12 sashimi assortis, 4 brochettes (1 poulet, 1 boulette de poulet, 1 bœuf, 1 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f4.jpg" alt="Brochettes saumon thon et gambas">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F4</span><h4>Brochettes Saumon, Thon &amp; Gambas</h4><span class="price">16,90&nbsp;€</span></div>
+              <p>Riz, 6 brochettes (2 saumon, 2 thon, 2 gambas).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/m7.jpg" alt="Sashimi saumon california et brochettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">M7</span><h4>Sashimi &amp; Brochettes Royal</h4><span class="price">18,50&nbsp;€</span></div>
+              <p>Riz, 9 sashimi saumon, 6 california saumon-avocat, 4 brochettes
+                (1 poulet, 1 boulette de poulet, 1 bœuf, 1 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f16.jpg" alt="Grande assiette de sashimi assortis">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F16</span><h4>Grande Assiette Sashimi</h4><span class="price">19,90&nbsp;€</span></div>
+              <p>Riz, grande assiette de sashimi assortis, ou 21 sashimi saumon.</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/f17.jpg" alt="Sushi et sashimi prestige">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><span class="code">F17</span><h4>Sushi &amp; Sashimi Prestige</h4><span class="price">21,80&nbsp;€</span></div>
+              <p>Riz, 4 sushi assortis, 15 sashimi assortis, 6 california maki.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Menu Enfant -->
+      <div class="category reveal" id="cat-enfant">
+        <h3 class="category-title"><span>Menu Enfant</span></h3>
+        <ul class="menu-list">
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/enfant.jpg" alt="Menu enfant avec brochettes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top"><h4>Menu Enfant</h4><span class="price">7,90&nbsp;€</span></div>
+              <p>Riz, 3 brochettes (poulet, boulette de poulet, bœuf au fromage) + 1 boisson au choix
+                (coca, jus d'orange ou sirop à l'eau).</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Menus Bateaux -->
+      <div class="category reveal" id="cat-bateaux">
+        <h3 class="category-title"><span>Menus Bateaux <small>(pour 2 personnes)</small></span></h3>
+        <ul class="menu-list">
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/b1.jpg" alt="Bateau de sushi, maki et sashimi assortis pour deux personnes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top">
+                <span class="code">B1</span>
+                <h4>Bateau Nagano</h4>
+                <span class="price">52,00&nbsp;€</span>
+              </div>
+              <p>2 riz, 6 sushi assortis, 6 california maki, 6 maki, 21 sashimi assortis, 10 brochettes
+                (2 poulet, 2 ailes de poulet, 2 boulettes de poulet, 2 bœuf, 2 bœuf au fromage).</p>
+            </div>
+          </li>
+          <li class="menu-row">
+            <div class="menu-thumb sun-frame">
+              <img src="images/menu/b2.jpg" alt="Grand bateau de sashimi et sushi assortis pour deux personnes">
+              <svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg>
+            </div>
+            <div class="menu-row-info">
+              <div class="menu-row-top">
+                <span class="code">B2</span>
+                <h4>Grand Bateau Sashimi</h4>
+                <span class="price">54,00&nbsp;€</span>
+              </div>
+              <p>2 riz, 10 sushi assortis, 6 california maki, 6 maki saumon, 6 maki thon, 25 sashimi assortis.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sashimi à la carte -->
+      <div class="category reveal" id="cat-sashimi">
+        <h3 class="category-title"><span>Sashimi</span></h3>
+        <p class="category-note">Poissons crus, servis par 9 tranches.</p>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/201.jpg" alt="Maguro"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">201</span><div class="alacarte-text"><strong>Maguro</strong><span class="desc">thon</span></div><span class="price">11,00&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/202.jpg" alt="Shaké"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">202</span><div class="alacarte-text"><strong>Shaké</strong><span class="desc">saumon</span></div><span class="price">9,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/203.jpg" alt="Tai"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">203</span><div class="alacarte-text"><strong>Tai</strong><span class="desc">daurade</span></div><span class="price">9,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/205.jpg" alt="Tako"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">205</span><div class="alacarte-text"><strong>Tako</strong><span class="desc">poulpe</span></div><span class="price">9,80&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/206.jpg" alt="Saba"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">206</span><div class="alacarte-text"><strong>Saba</strong><span class="desc">maquereau</span></div><span class="price">8,90&nbsp;€</span></li>
+        </ul>
+      </div>
+
+      <!-- Maki (toutes variantes) -->
+      <div class="category reveal" id="cat-maki">
+        <h3 class="category-title"><span>Maki</span></h3>
+
+        <h4 class="subheading">Maki <small>rouleau des algues, servis par 6 pièces</small></h4>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/301.jpg" alt="Tekka Maki"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">301</span><div class="alacarte-text"><strong>Tekka Maki</strong><span class="desc">thon</span></div><span class="price">4,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/302.jpg" alt="Shaké Maki"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">302</span><div class="alacarte-text"><strong>Shaké Maki</strong><span class="desc">saumon</span></div><span class="price">4,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/303.jpg" alt="Kappa Maki"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">303</span><div class="alacarte-text"><strong>Kappa Maki</strong><span class="desc">concombre, sésames</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/304.jpg" alt="Oshinko Maki"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">304</span><div class="alacarte-text"><strong>Oshinko Maki</strong><span class="desc">radis mariné, sésames</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/305.jpg" alt="Maki Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">305</span><div class="alacarte-text"><strong>Maki Avocat</strong><span class="desc">sésames</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/306.jpg" alt="Futo Maki"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">306</span><div class="alacarte-text"><strong>Futo Maki</strong><span class="desc">8 pièces — avocat, radis mariné, surimi, saumon, thon, concombre, sésames</span></div><span class="price">10,50&nbsp;€</span></li>
+        </ul>
+
+        <h4 class="subheading">Maki Printemps <small>servis par 6 pièces</small></h4>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/312.jpg" alt="Saumon Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">312</span><div class="alacarte-text"><strong>Saumon Avocat</strong></div><span class="price">6,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/313.jpg" alt="Thon Cuit Mayonnaise Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">313</span><div class="alacarte-text"><strong>Thon Cuit Mayonnaise Avocat</strong></div><span class="price">6,50&nbsp;€</span></li>
+        </ul>
+
+        <h4 class="subheading">Maki Egg <small>enroulés dans une feuille d'omelette, servis par 6 pièces</small></h4>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/315.jpg" alt="Saumon / Thon"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">315</span><div class="alacarte-text"><strong>Saumon / Thon</strong></div><span class="price">5,90&nbsp;€</span></li>
+        </ul>
+
+        <h4 class="subheading">Maki Feuille de Soja <small>servis par 6 pièces</small></h4>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/314.jpg" alt="Saumon / Thon / Avocat / Surimi"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">314</span><div class="alacarte-text"><strong>Saumon / Thon / Avocat / Surimi</strong><span class="desc">au choix</span></div><span class="price">4,90&nbsp;€</span></li>
+        </ul>
+
+        <h4 class="subheading">Maki Neige <small>servis par 6 pièces — supplément fromage 0,50&nbsp;€</small></h4>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/316.jpg" alt="Saumon"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">316</span><div class="alacarte-text"><strong>Saumon</strong></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/317.jpg" alt="Fromage"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">317</span><div class="alacarte-text"><strong>Fromage</strong></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/318.jpg" alt="Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">318</span><div class="alacarte-text"><strong>Avocat</strong></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/319.jpg" alt="Thon"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">319</span><div class="alacarte-text"><strong>Thon</strong></div><span class="price">4,30&nbsp;€</span></li>
+        </ul>
+      </div>
+
+      <!-- California -->
+      <div class="category reveal" id="cat-california">
+        <h3 class="category-title"><span>California</span></h3>
+        <p class="category-note">Ingrédients enroulés dans une feuille d'algue et recouverts de riz vinaigré avec sésames, servis par 6 pièces.</p>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/307.jpg" alt="Saumon Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">307</span><div class="alacarte-text"><strong>Saumon Avocat</strong></div><span class="price">4,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/308.jpg" alt="Thon Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">308</span><div class="alacarte-text"><strong>Thon Avocat</strong></div><span class="price">4,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/309.jpg" alt="Surimi Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">309</span><div class="alacarte-text"><strong>Surimi Avocat</strong></div><span class="price">4,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/310.jpg" alt="Thon Cuit Mayonnaise Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">310</span><div class="alacarte-text"><strong>Thon Cuit Mayonnaise Avocat</strong></div><span class="price">4,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/311.jpg" alt="California Royal au Saumon"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">311</span><div class="alacarte-text"><strong>California Royal au Saumon</strong></div><span class="price">7,00&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/322.jpg" alt="California Tempura Crevettes"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">322</span><div class="alacarte-text"><strong>California Tempura Crevettes</strong></div><span class="price">6,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/323.jpg" alt="Oignons Frits Saumon Avocat"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">323</span><div class="alacarte-text"><strong>Oignons Frits Saumon Avocat</strong></div><span class="price">5,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/320.jpg" alt="Dragon Roll"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">320</span><div class="alacarte-text"><strong>Dragon Roll</strong><span class="desc">tempura crevettes, 8 pièces</span></div><span class="price">11,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/321.jpg" alt="Green Roll"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">321</span><div class="alacarte-text"><strong>Green Roll</strong><span class="desc">tempura crevettes, 8 pièces</span></div><span class="price">11,90&nbsp;€</span></li>
+        </ul>
+      </div>
+
+      <!-- Temaki -->
+      <div class="category reveal" id="cat-temaki">
+        <h3 class="category-title"><span>Temaki</span></h3>
+        <p class="category-note">Cône de riz vinaigré avec garnitures et algue, sésame — cornet à l'unité.</p>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/501.jpg" alt="Maguro"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">501</span><div class="alacarte-text"><strong>Maguro</strong><span class="desc">thon avocat</span></div><span class="price">4,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/502.jpg" alt="Shaké"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">502</span><div class="alacarte-text"><strong>Shaké</strong><span class="desc">saumon avocat</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/503.jpg" alt="Kappa"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">503</span><div class="alacarte-text"><strong>Kappa</strong><span class="desc">concombre</span></div><span class="price">4,00&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/504.jpg" alt="Oshinkoi"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">504</span><div class="alacarte-text"><strong>Oshinkoi</strong><span class="desc">radis mariné</span></div><span class="price">4,00&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/505.jpg" alt="Ikura"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">505</span><div class="alacarte-text"><strong>Ikura</strong><span class="desc">œufs de saumon</span></div><span class="price">5,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/506.jpg" alt="California"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">506</span><div class="alacarte-text"><strong>California</strong><span class="desc">crabe avocat</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/507.jpg" alt="Unagi"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">507</span><div class="alacarte-text"><strong>Unagi</strong><span class="desc">anguille</span></div><span class="price">5,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/508.jpg" alt="Feuille de Soja"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">508</span><div class="alacarte-text"><strong>Feuille de Soja</strong><span class="desc">thon, saumon ou avocat</span></div><span class="price">4,50&nbsp;€</span></li>
+        </ul>
+      </div>
+
+      <!-- Sushi à la carte -->
+      <div class="category reveal" id="cat-sushi">
+        <h3 class="category-title"><span>Sushi</span></h3>
+        <p class="category-note">Poisson cru avec riz vinaigré, servis par paire.</p>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/401.jpg" alt="Maguro"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">401</span><div class="alacarte-text"><strong>Maguro</strong><span class="desc">thon</span></div><span class="price">4,30&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/402.jpg" alt="Shaké"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">402</span><div class="alacarte-text"><strong>Shaké</strong><span class="desc">saumon</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/403.jpg" alt="Tai"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">403</span><div class="alacarte-text"><strong>Tai</strong><span class="desc">daurade</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/405.jpg" alt="Saba"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">405</span><div class="alacarte-text"><strong>Saba</strong><span class="desc">maquereau</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/406.jpg" alt="Tako"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">406</span><div class="alacarte-text"><strong>Tako</strong><span class="desc">poulpe, algue</span></div><span class="price">5,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/407.jpg" alt="Unagi"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">407</span><div class="alacarte-text"><strong>Unagi</strong><span class="desc">anguille, sésames</span></div><span class="price">5,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/408.jpg" alt="Ikura"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">408</span><div class="alacarte-text"><strong>Ikura</strong><span class="desc">œufs de saumon, sésames</span></div><span class="price">6,80&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/409.jpg" alt="Tartare Saumon"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">409</span><div class="alacarte-text"><strong>Tartare Saumon</strong><span class="desc">sésames</span></div><span class="price">5,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/410.jpg" alt="Tartare Thon"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">410</span><div class="alacarte-text"><strong>Tartare Thon</strong><span class="desc">algue</span></div><span class="price">5,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/411.jpg" alt="Tamago"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">411</span><div class="alacarte-text"><strong>Tamago</strong><span class="desc">omelette, algue</span></div><span class="price">4,20&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/412.jpg" alt="Ebi"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">412</span><div class="alacarte-text"><strong>Ebi</strong><span class="desc">crevettes, algue</span></div><span class="price">4,50&nbsp;€</span></li>
+        </ul>
+      </div>
+
+      <!-- Yakitori -->
+      <div class="category reveal" id="cat-yakitori">
+        <h3 class="category-title"><span>Yakitori</span></h3>
+        <p class="category-note">Brochettes grillées, servies par paire.</p>
+        <ul class="alacarte-list">
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/601.jpg" alt="Négima"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">601</span><div class="alacarte-text"><strong>Négima</strong><span class="desc">cuisse de poulet</span></div><span class="price">4,00&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/602.jpg" alt="Tsukuné"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">602</span><div class="alacarte-text"><strong>Tsukuné</strong><span class="desc">boulettes de poulet</span></div><span class="price">4,00&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/603.jpg" alt="Teba"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">603</span><div class="alacarte-text"><strong>Teba</strong><span class="desc">aileron de poulet</span></div><span class="price">4,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/604.jpg" alt="Uzura"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">604</span><div class="alacarte-text"><strong>Uzura</strong><span class="desc">caille</span></div><span class="price">4,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/606.jpg" alt="Cheese"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">606</span><div class="alacarte-text"><strong>Cheese</strong><span class="desc">bœuf au fromage</span></div><span class="price">4,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/607.jpg" alt="Gyuniku"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">607</span><div class="alacarte-text"><strong>Gyuniku</strong><span class="desc">bœuf</span></div><span class="price">4,50&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/608.jpg" alt="Ebi Yaki"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">608</span><div class="alacarte-text"><strong>Ebi Yaki</strong><span class="desc">gambas</span></div><span class="price">6,80&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/609.jpg" alt="Shaké Yaki"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">609</span><div class="alacarte-text"><strong>Shaké Yaki</strong><span class="desc">saumon</span></div><span class="price">4,90&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/610.jpg" alt="Maguro Yaki"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">610</span><div class="alacarte-text"><strong>Maguro Yaki</strong><span class="desc">thon</span></div><span class="price">5,00&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/611.jpg" alt="Courgette"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">611</span><div class="alacarte-text"><strong>Courgette</strong></div><span class="price">4,00&nbsp;€</span></li>
+          <li class="alacarte-row"><div class="alacarte-thumb sun-frame"><img src="images/menu/612.jpg" alt="Kiniko"><svg class="ink-ring" viewBox="0 0 200 200"><use href="#ink-ring"></use></svg></div><span class="code">612</span><div class="alacarte-text"><strong>Kiniko</strong><span class="desc">champignons</span></div><span class="price">4,00&nbsp;€</span></li>
+        </ul>
+      </div>
+
+      <!-- Boissons -->
+      <div class="category reveal" id="cat-boissons">
+        <h3 class="category-title"><span>Boissons</span></h3>
+        <p class="category-placeholder">Contenu à venir — dès que vous nous partagerez la carte des boissons, elle prendra place ici.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,20 C150,5 300,35 450,18 C600,2 750,32 900,16 C1020,4 1100,26 1200,14" /></svg>
+  </div>
+
+  <!-- NOUS TROUVER -->
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <p class="eyebrow eyebrow--light">Envie de nous rendre visite&nbsp;?</p>
+      <h2 class="cta-title">Appelez-nous</h2>
+      <p class="cta-text">Une table pour deux, une soirée entre amis, ou une commande à emporter —
+        on vous garde une place.</p>
+      <div class="hero-actions cta-actions">
+        <a href="tel:+33143609352" class="btn btn-solid btn-solid--light">01 43 60 93 52</a>
+        <a href="mailto:contact@nagano-restaurant.fr" class="btn btn-outline btn-outline--light">Nous écrire</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="find-us" id="nous-trouver">
+    <div class="wrap find-us-inner">
+      <div class="find-us-info reveal">
+        <p class="eyebrow">Nous trouver</p>
+        <h2 class="section-title">Venez découvrir Nagano</h2>
+        <dl class="info-list">
+          <div>
+            <dt>Adresse</dt>
+            <dd>5/16 Av. Faidherbe<br>93310 Le Pré-Saint-Gervais</dd>
+          </div>
+          <div>
+            <dt>Téléphone</dt>
+            <dd><a href="tel:+33143609352">01 43 60 93 52</a></dd>
+          </div>
+          <div>
+            <dt>Horaires</dt>
+            <dd>Lundi – Samedi<br>12h00 – 14h30 · 19h00 – 22h30<br>Fermé le dimanche</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="find-us-map reveal">
+        <iframe
+          src="https://www.google.com/maps?q=5%2F16+Av.+Faidherbe%2C+93310+Le+Pr%C3%A9-Saint-Gervais&output=embed"
+          width="100%" height="380" style="border:0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localisation de Nagano">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Nagano" class="brand-mark">
+      <p>Un bol, une flamme, un instant.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Liens rapides</h5>
+      <p><a href="#histoire">Notre histoire</a><br><a href="#carte">La carte</a><br><a href="#nous-trouver">Nous trouver</a></p>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <p><a href="tel:+33143609352">01 43 60 93 52</a><br><a href="mailto:contact@nagano-restaurant.fr">contact@nagano-restaurant.fr</a></p>
+    </div>
+  </div>
+  <p class="footer-legal">© 2026 Nagano. Tous droits réservés.</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
