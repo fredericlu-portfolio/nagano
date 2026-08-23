@@ -15,6 +15,11 @@
 
   --wrap: 1180px;
   --ease: cubic-bezier(.22,.61,.36,1);
+
+  /* header height drives the sticky sub-nav offset and anchor scroll padding */
+  --header-h: 76px;
+  --subnav-h: 62px;
+  --gutter: 32px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -22,7 +27,13 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* keep in-page anchors clear of the fixed header + sticky sub-nav */
+  scroll-padding-top: calc(var(--header-h) + var(--subnav-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   margin: 0;
   background: var(--washi);
@@ -31,10 +42,17 @@ body {
   font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* clip (not hidden) so the sticky sub-nav keeps working */
+  overflow-x: clip;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
 
 :focus-visible {
   outline: 3px solid var(--sun);
@@ -91,15 +109,18 @@ a { color: inherit; text-decoration: none; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  background: rgba(251,243,231,.82);
+  background: rgba(251,243,231,.9);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(26,22,19,.08);
+  padding-top: env(safe-area-inset-top);
 }
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 76px;
+  height: var(--header-h);
+  gap: 12px;
 }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand-mark { height: 42px; width: auto; }
@@ -130,13 +151,29 @@ a { color: inherit; text-decoration: none; }
 .nav-toggle {
   display: none;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 5px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 8px;
+  /* 44px minimum touch target */
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-right: -8px;
+  flex-shrink: 0;
 }
-.nav-toggle span { width: 24px; height: 2px; background: var(--ink); transition: transform .25s var(--ease), opacity .25s var(--ease); }
+.nav-toggle span {
+  width: 24px; height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform .25s var(--ease), opacity .25s var(--ease);
+}
+/* burger morphs into a close cross while the panel is open */
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ---------------------------------------------------
    Hero
@@ -175,7 +212,7 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(4rem, 11vw, 8rem);
+  font-size: clamp(3.1rem, 13vw, 8rem);
   line-height: 0.95;
   margin: 0 0 6px;
   color: var(--ink);
@@ -300,26 +337,34 @@ a { color: inherit; text-decoration: none; }
 /* floating sub-nav: sticks under the header for as long as we're inside .carte */
 .menu-subnav {
   position: sticky;
-  top: 76px;
+  top: var(--header-h);
   z-index: 40;
   background: rgba(251,243,231,.95);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(26,22,19,.1);
 }
 .menu-subnav-inner {
   display: flex;
+  align-items: center;
   gap: 8px;
+  min-height: var(--subnav-h);
   overflow-x: auto;
-  padding: 14px 32px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px var(--gutter);
   scrollbar-width: none;
 }
 .menu-subnav-inner::-webkit-scrollbar { display: none; }
 .menu-subnav a {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--umber);
-  padding: 8px 16px;
+  padding: 0 16px;
+  min-height: 40px;
   border-radius: 999px;
   border: 1px solid rgba(26,22,19,.15);
   transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
@@ -327,7 +372,7 @@ a { color: inherit; text-decoration: none; }
 .menu-subnav a:hover { border-color: var(--sun); color: var(--ember); }
 .menu-subnav a.is-active { background: var(--sun); color: var(--washi); border-color: var(--sun); }
 
-.category { margin-bottom: 76px; scroll-margin-top: 140px; }
+.category { margin-bottom: 76px; scroll-margin-top: calc(var(--header-h) + var(--subnav-h) + 12px); }
 .category:last-child { margin-bottom: 0; }
 .category-placeholder {
   color: var(--umber);
@@ -352,7 +397,8 @@ a { color: inherit; text-decoration: none; }
   margin: 32px 0 12px;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 2px 10px;
 }
 .subheading:first-of-type { margin-top: 8px; }
 .subheading small { font-weight: 500; color: var(--umber); font-size: 0.78rem; }
@@ -381,18 +427,25 @@ a { color: inherit; text-decoration: none; }
 .category-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.6rem;
+  font-size: clamp(1.35rem, 4.5vw, 1.6rem);
   color: var(--ink);
   margin: 0 0 32px;
   display: flex;
   align-items: center;
   gap: 18px;
 }
-.category-title span { white-space: nowrap; display: flex; align-items: baseline; gap: 10px; }
+.category-title span {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
 .category-title small { font-family: var(--font-body); font-weight: 500; font-size: 0.85rem; color: var(--umber); }
 .category-title::after {
   content: "";
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 24px;
   height: 1px;
   background: repeating-linear-gradient(to right, var(--sun) 0 8px, transparent 8px 14px);
 }
@@ -482,7 +535,7 @@ a { color: inherit; text-decoration: none; }
 .info-list dd { margin: 0; color: var(--umber); }
 .info-list dd a:hover { color: var(--sun); }
 .find-us-map { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(26,22,19,.3); }
-.find-us-map iframe { display: block; }
+.find-us-map iframe { display: block; width: 100%; height: 380px; border: 0; }
 
 /* ---------------------------------------------------
    Footer
@@ -506,7 +559,8 @@ a { color: inherit; text-decoration: none; }
 }
 .footer-col p { margin: 0; font-size: 0.92rem; color: var(--washi-dim); }
 .footer-col a:hover { color: var(--sun); }
-.footer-legal { text-align: center; font-size: 0.8rem; color: var(--umber); margin: 26px 0 0; }
+/* umber is too dark to read on the ink footer — use a dimmed washi instead */
+.footer-legal { text-align: center; font-size: 0.8rem; color: rgba(243,230,211,.6); margin: 26px 0 0; }
 
 /* ---------------------------------------------------
    Reveal on scroll
@@ -517,33 +571,155 @@ a { color: inherit; text-decoration: none; }
 /* ---------------------------------------------------
    Responsive
 --------------------------------------------------- */
+/* ---- tablet / small laptop ---- */
+@media (max-width: 1000px) {
+  .alacarte-list { gap: 4px 28px; }
+}
+
+/* ---- collapse to the mobile nav ---- */
 @media (max-width: 900px) {
+  :root { --gutter: 28px; }
+
   .nav { display: none; }
   .nav-toggle { display: flex; }
+  /* The header carries a backdrop-filter, which makes it the containing block
+     for fixed children — so the panel is anchored to the header instead. */
   .nav.is-open {
     display: flex;
-    position: fixed;
-    inset: 76px 0 0 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--washi);
+    border-bottom: 1px solid rgba(26,22,19,.12);
+    box-shadow: 0 20px 30px -22px rgba(26,22,19,.5);
     flex-direction: column;
-    align-items: flex-start;
-    padding: 40px 32px;
-    gap: 26px;
-    font-size: 1.2rem;
+    align-items: stretch;
+    padding: 20px var(--gutter) calc(28px + env(safe-area-inset-bottom));
+    gap: 0;
+    font-size: 1.15rem;
   }
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero-photo { order: -1; max-width: 320px; margin: 0 auto; }
-  .hero { padding-top: 120px; }
-  .histoire-inner { grid-template-columns: 1fr; }
+  .nav.is-open a {
+    padding: 16px 0;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(26,22,19,.1);
+  }
+  .nav.is-open a::after { display: none; }
+  /* the phone number stays a button, not a list row */
+  .nav.is-open .nav-cta {
+    margin-top: 20px;
+    border-bottom: none;
+    text-align: center;
+    padding: 16px 24px;
+    font-size: 1.05rem;
+  }
+
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-photo { order: -1; }
+  /* below this width the photo drifts onto the sun, where an orange ring vanishes */
+  .sun-frame--lg .ink-ring { stroke: var(--ink); stroke-width: 2.5; }
+  .histoire-inner { grid-template-columns: 1fr; gap: 44px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
-  .find-us-inner { grid-template-columns: 1fr; }
+  .find-us-inner { grid-template-columns: 1fr; gap: 40px; }
 }
-@media (max-width: 560px) {
-  .wrap { padding: 0 20px; }
-  .footer-inner { grid-template-columns: 1fr; }
+
+/* ---- phones ---- */
+@media (max-width: 640px) {
+  :root {
+    --header-h: 64px;
+    --subnav-h: 58px;
+    --gutter: 20px;
+  }
+
+  .brand-mark { height: 36px; }
+  .brand-word { font-size: 1.3rem; }
+
+  /* hero: shrink the sun into a corner accent instead of a full-width wash */
+  .hero { padding: calc(var(--header-h) + 36px) 0 64px; }
+  .hero-sun {
+    width: 68vw; height: 68vw;
+    min-width: 0; min-height: 0;
+    top: -16vw; right: -20vw;
+  }
+  .hero-watermark { width: 62%; left: -14%; bottom: -4%; }
+  .hero-photo { max-width: 250px; margin: 0 auto; }
+  .hero-text { margin-bottom: 28px; }
   .hero-actions, .cta-actions { flex-direction: column; align-items: stretch; }
-  .menu-row { grid-template-columns: 64px 1fr; gap: 14px; }
-  .menu-thumb { width: 64px; }
-  .menu-row-top { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .alacarte-list { grid-template-columns: 1fr; }
+  .btn { padding: 16px 24px; }
+
+  .ticker { padding: 12px 0; }
+  .ticker-track span { font-size: 1.05rem; }
+
+  .histoire { padding: 64px 0; }
+  .facts { gap: 20px 28px; margin-top: 28px; padding-top: 22px; }
+  .facts li { max-width: none; flex: 1 1 40%; }
+  .facts span { font-size: 1.35rem; }
+
+  .carte { padding-bottom: 72px; }
+  .carte-heading { margin: 36px 0 40px; }
+  .category { margin-bottom: 52px; }
+  .category-note { margin: -14px 0 20px; }
+  .subheading { margin: 26px 0 10px; }
+
+  /* a wrapped title keeps its dashed rule, but on its own full-width line */
+  .category-title { flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .category-title::after { flex: 1 0 100%; }
+
+  /* menu rows: keep code + name + price on one line so 100+ dishes stay scannable */
+  .menu-list { gap: 20px; }
+  .menu-row { grid-template-columns: 68px 1fr; gap: 14px; padding-bottom: 20px; }
+  .menu-thumb { width: 68px; }
+  .menu-row-top { gap: 4px 8px; margin-bottom: 4px; }
+  .menu-row-top h4 { flex: 1 1 0; min-width: 0; font-size: 0.98rem; }
+  .menu-row-info p { font-size: 0.86rem; }
+
+  .alacarte-list { grid-template-columns: 1fr; gap: 0; }
+  .alacarte-row { padding: 10px 0; gap: 10px; }
+  .alacarte-thumb { width: 52px; }
+
+  /* customers order by these codes, so keep them comfortably readable */
+  .code { font-size: 0.78rem; padding: 3px 7px; }
+
+  .cta { padding: 72px 0; }
+  .find-us { padding: 64px 0; }
+  .find-us-map iframe { height: 300px; }
+  .info-list > div { margin-bottom: 20px; }
+  .info-list dd a { display: inline-block; padding: 6px 0; }
+
+  .site-footer { padding: 52px 0 24px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 30px; padding-bottom: 30px; }
+  /* footer links are stacked with <br>, so give each its own comfortable row */
+  .footer-col p a, .footer-brand a { display: inline-block; padding: 7px 0; }
+}
+
+/* ---- small phones (older/compact Android, iPhone SE 1st gen) ---- */
+@media (max-width: 360px) {
+  :root { --gutter: 16px; }
+  .brand-word { font-size: 1.15rem; }
+  .hero-photo { max-width: 210px; }
+  .menu-row { grid-template-columns: 58px 1fr; gap: 12px; }
+  .menu-thumb { width: 58px; }
+  .alacarte-thumb { width: 46px; }
+  .facts li { flex: 1 1 100%; }
+  .eyebrow { font-size: 0.75rem; letter-spacing: 0.1em; }
+}
+
+/* ---- phone in landscape: the hero must not eat the whole screen ---- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding: calc(var(--header-h) + 24px) 0 40px; }
+  .hero-inner { grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+  .hero-photo { order: 0; max-width: 200px; }
+  .nav.is-open { gap: 0; padding-top: 16px; }
+  .nav.is-open a { padding: 12px 0; }
+}
+
+/* ---- coarse pointers: no hover lift, bigger hit areas ---- */
+@media (hover: none) {
+  .btn:hover { transform: none; }
+  .dish:hover .sun-frame { transform: none; }
+  .menu-subnav a { min-height: 42px; }
 }
