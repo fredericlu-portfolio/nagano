@@ -261,7 +261,8 @@ a { color: inherit; text-decoration: none; }
 .sun-frame--lg .ink-ring { stroke: var(--sun); stroke-width: 3; }
 
 .sun-frame--wide {
-  aspect-ratio: 4 / 3;
+  /* the room shot is panoramic — a 3:2 frame keeps more of it than 4:3 */
+  aspect-ratio: 3 / 2;
   border-radius: 28px;
 }
 .sun-frame--wide img { border-radius: 28px; }
@@ -421,6 +422,9 @@ a { color: inherit; text-decoration: none; }
 }
 .alacarte-thumb { width: 48px; flex-shrink: 0; }
 .alacarte-text { flex: 1; min-width: 0; }
+/* drinks carry no photo, and wines show two formats in one price cell */
+.alacarte-list--plain .alacarte-row { gap: 16px; }
+.alacarte-list--plain .price { font-variant-numeric: tabular-nums; }
 .alacarte-text strong { font-weight: 700; font-size: 0.92rem; }
 .alacarte-text .desc { display: block; font-size: 0.8rem; color: var(--umber); font-weight: 400; }
 
